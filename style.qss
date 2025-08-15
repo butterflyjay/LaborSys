@@ -1,0 +1,175 @@
+/* ================================
+   全局通用设置（字体、背景、颜色）
+================================ */
+QWidget {
+    font-family: "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+    font-size: 14px;
+    background: #f3f6fd;
+    color: #222;
+}
+
+QMainWindow, QHeaderView::section {
+    background: #f3f6fd;
+}
+
+/* ================================
+   列表与表格（合并相同样式）
+================================ */
+QListWidget, QTableView {
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    selection-background-color: #e6f0fa;
+    selection-color: #2563eb;
+}
+
+QListWidget::item {
+    padding: 12px 20px;
+    margin: 2px 4px;
+    border-radius: 6px;
+}
+
+QListWidget::item:hover,
+QListWidget::item:selected,
+QTableView::item:selected {
+    background: #e6f0fa;
+    color: #2563eb;
+}
+
+/* 统一取消焦点样式（合并重复规则） */
+QListWidget:focus,
+QListView:focus,
+QListWidget::item:focus,
+QListWidget::item:selected:focus {
+    outline: none;
+    border: none;
+}
+
+/* ================================
+   表头 QHeaderView（简化垂直表头规则）
+================================ */
+QHeaderView::section {
+    color: #222;
+    font-weight: 600;
+    border: 1px solid #e5e5e5;
+    padding: 8px 0;
+}
+
+QHeaderView::section:vertical {
+    padding: 8px 4px;
+    qproperty-alignment: 'AlignCenter';
+}
+
+/* ================================
+   输入框（合并相同样式）
+================================ */
+QLineEdit, QSpinBox {
+    background: #f8fafc;
+    border: 1px solid #b6c6e3;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+QLineEdit:focus, QSpinBox:focus {
+    background: #fff;
+    border: 1.5px solid #2563eb;
+}
+
+/* ================================
+   按钮（合并状态规则）
+================================ */
+QPushButton {
+    background: #e6f0fa;
+    border: 1px solid #b6c6e3;
+    border-radius: 8px;
+    padding: 8px 20px;
+    color: #2563eb;
+    font-weight: 500;
+}
+
+QPushButton:hover {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+}
+
+QPushButton:pressed {
+    background: #1e40af;
+}
+
+QPushButton:disabled {
+    background: #f1f5f9;
+    border-color: #d1d5db;
+    color: #9ca3af;
+    opacity: 0.6;
+}
+
+/* ================================
+   滚动条（合并重复定义）
+================================ */
+QScrollBar:horizontal, QScrollBar:vertical {
+    background: transparent;
+    border: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 4px;
+}
+
+QScrollBar:horizontal { height: 10px; }
+QScrollBar:vertical { width: 10px; }
+
+QScrollBar::handle {
+    background: #c1c7cd;
+    border-radius: 4px;
+    min-width: 20px;
+    min-height: 20px;
+}
+
+QScrollBar::handle:hover { background: #a0a5aa; }
+
+QScrollBar::add-line,
+QScrollBar::sub-line,
+QScrollBar::add-page,
+QScrollBar::sub-page {
+    background: none;
+    border: none;
+    width: 0;
+    height: 0;
+}
+
+QScrollBar:corner { background: transparent; }
+
+/* ================================
+   QSpinBox 按钮（简化规则）
+================================ */
+QSpinBox::up-button, QSpinBox::down-button {
+    width: 20px;
+    background: transparent;
+    border: none;
+}
+
+QSpinBox::up-button {
+    image: url(:/icon/images/arrow-up.png);
+    margin: 2px 4px 0;
+}
+
+QSpinBox::down-button {
+    image: url(:/icon/images/arrow-down.png);
+    margin: 0 4px 2px;
+}
+
+QSpinBox::up-button:hover,
+QSpinBox::down-button:hover {
+    background-color: #e6f0fa;
+}
+
+QSpinBox::up-button:pressed,
+QSpinBox::down-button:pressed {
+    background-color: #2563eb;
+}
+
+QSpinBox::up-button:disabled,
+QSpinBox::down-button:disabled {
+    opacity: 0.3;
+    image: none;
+}
